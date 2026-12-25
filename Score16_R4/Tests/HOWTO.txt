@@ -1,0 +1,47 @@
+These checks are optional and do not require a physical board.
+Run from the Score16_R4 directory. Use Python 3 and a C99 compiler.
+The first two checks have no third-party Python dependencies.
+
+python Tests/check_project.py
+gcc -std=c99 -O2 -IFirmware Firmware/score.c Tests/test_score.c -o test_score
+./test_score
+
+Instruction checks require Unicorn 2.1.4 and IntelHex 2.3.0.
+python Tests/run_hex.py Build/Score16.hex
+python Tests/run_hex.py Build/Score16_Board.hex
+
+The HEX checker models timer counts and GPIO/serial events. It validates
+the bundled builds, including the layout of this specific Score structure.
+The ready.pbm reference is the 128 x 64 monochrome first frame.
+These checks do not run Proteus VSM or measure oscillator accuracy.
+
+R4 verification. After running check_project.py, use the bundled LCDTest.hex:
+python Tests/check_lcd.py
+
+The stand-alone VSM panel test is built from Firmware/startup.c and
+Tests/LCDTest.c using the same linker script. The C payload uses the
+Thumb-1 subset on the Cortex-M3 to minimize dependencies. Never link
+this second main() into the scoreboard target.
+
+The simulation test also covers missing ACK, dropped first ACK,
+no TIM2 progress, automatic re-send, W and I. Reconstructed bytes
+describe the signals driven by the core, not an observed VSM display.
+The script in run_hex.py checks the prebuilt images bundled here.
+
+Additional R4 tests (run in the Score16_R4 directory):
+python Tests/r4_extra.py Build/Score16.hex
+python Tests/check_keys.py
+python Tests/pin_trace.py Build/Score16.hex
+
+The main target uses ready.pbm for R4 and board_ready.pbm for hardware.
+Tests/KeyTest.c includes the OLED implementation directly. Build the
+stand-alone key monitor using only that file and Firmware/startup.c
+with Build/stm32.ld, without BOARD_HSE. Never add it or LCDTest.c to
+a Keil scoreboard target. Both diagnostic projects are prebuilt.
+
+R4 testing drives active-high digital inputs on the simulation target only.
+The main project and Button_R4.pdsprj use identical bit assignments.
+The board target continues to use active-low switches. The pin_trace test
+starts with all key inputs LOW and injects a PB10 pulse without I2C ACK.
+Hardware timing, analog voltage thresholds and the Windows Proteus runtime
+are outside the scope of the register emulation.

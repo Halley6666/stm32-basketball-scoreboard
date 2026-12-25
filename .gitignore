@@ -1,0 +1,77 @@
+# Local Proteus state, backups and temporary simulations
+*.workspace
+*.pdsprj.*
+*.pdsbak
+*.DSN.bak
+*.SDF
+*.LST
+*.bak
+*.tmp
+*.log
+*.autosave
+Backup Of *
+Last Loaded *
+
+# Keil user state, listings and build intermediates
+*.uvguix*
+*.uvoptx
+*.uvgui*
+*.uvopt
+*.uvprojx.bak
+*.suv
+*.scvd
+*.o
+*.obj
+*.d
+*.crf
+*.dep
+*.axf
+*.map
+*.lnp
+*.htm
+*.lst
+*.sct
+*.iex
+*.plg
+*.build_log.htm
+**/Objects*/
+**/Listings*/
+**/DebugConfig/
+**/EventRecorder/
+/Score16_R4/Build/*
+!/Score16_R4/Build/Score16.hex
+!/Score16_R4/Build/Score16_Board.hex
+!/Score16_R4/Build/KeyTest.hex
+!/Score16_R4/Build/LCDTest.hex
+!/Score16_R4/Build/stm32.ld
+
+# Host tests and local development
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+test_score
+test_score.exe
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal submissions, recordings and other archives
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.zip
+*.rar
+*.7z
+*.mp4
+!/docs/media/board.mp4
+!/docs/media/simulation.mp4
+*.mov
+*.mkv
+*.avi
+/private/
+/archive/

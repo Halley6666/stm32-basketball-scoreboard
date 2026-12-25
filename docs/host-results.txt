@@ -1,0 +1,173 @@
+[1/8] Keil paths, HEX checksums and Proteus connections
+PASS Score16_Sim project paths, device, HEX, checksum, stack and reset vector 9836 bytes
+PASS Score16_Board project paths, device, HEX, checksum, stack and reset vector 7744 bytes
+PASS Proteus 9.1 Score16_R4.pdsprj 17 parts 11 terminals 2 junctions 31 wires 27 nets
+PASS K1..K9 momentary digital drivers OLED, USART1, buzzer, power, reset and PC13
+  3V3  LCD1.VCC
+  3V3  R1.2
+  3V3  R11.2
+  3V3  R12.2
+  3V3  U1.NRST
+  3V3  U1.VBAT
+  3V3  U1.VDDA
+  BZ1.1  U1.PB0
+  BZ1.2  GND
+  D1.A  R1.1
+  D1.K  U1.PC13_RTC
+  GND  LCD1.GND
+  GND  U1.BOOT0
+  GND  U1.VSSA
+  K1.Q0  U1.PA15
+  K2.Q0  U1.PB10
+  K3.Q0  U1.PB11
+  K4.Q0  U1.PB12
+  K5.Q0  U1.PB13
+  K6.Q0  U1.PB14
+  K7.Q0  U1.PB15
+  K8.Q0  U1.PB1
+  K9.Q0  U1.PB5
+  LCD1.SCL  R11.1  U1.PB6
+  LCD1.SDA  R12.1  U1.PB7
+  U1.PA10  VT.TXD
+  U1.PA9  VT.RXD
+PASS Proteus 9.1 Button_R4.pdsprj 26 parts 29 terminals 11 junctions 67 wires 45 nets
+PASS K1..K9 normally open buttons and pull-downs OLED, USART1, buzzer, power, reset and PC13
+  3V3  K1.1
+  3V3  K2.1
+  3V3  K3.1
+  3V3  K4.1
+  3V3  K5.1
+  3V3  K6.1
+  3V3  K7.1
+  3V3  K8.1
+  3V3  K9.1
+  3V3  LCD1.VCC
+  3V3  R1.2
+  3V3  R11.2
+  3V3  R12.2
+  3V3  U1.NRST
+  3V3  U1.VBAT
+  3V3  U1.VDDA
+  BZ1.1  U1.PB0
+  BZ1.2  GND
+  D1.A  R1.1
+  D1.K  U1.PC13_RTC
+  GND  LCD1.GND
+  GND  R10.2
+  GND  R2.2
+  GND  R3.2
+  GND  R4.2
+  GND  R5.2
+  GND  R6.2
+  GND  R7.2
+  GND  R8.2
+  GND  R9.2
+  GND  U1.BOOT0
+  GND  U1.VSSA
+  K1.2  R2.1  U1.PA15
+  K2.2  R3.1  U1.PB10
+  K3.2  R4.1  U1.PB11
+  K4.2  R5.1  U1.PB12
+  K5.2  R6.1  U1.PB13
+  K6.2  R7.1  U1.PB14
+  K7.2  R8.1  U1.PB15
+  K8.2  R9.1  U1.PB1
+  K9.2  R10.1  U1.PB5
+  LCD1.SCL  R11.1  U1.PB6
+  LCD1.SDA  R12.1  U1.PB7
+  U1.PA10  VT.TXD
+  U1.PA9  VT.RXD
+[2/8] Native C scoreboard rules
+PASS  20 score/swap/undo cycles, six score keys, fouls and empty undo
+PASS  both teams 0..199, fouls 0..99, rejected actions, rolling 64-deep undo
+PASS  600000 virtual 1ms ticks, 3s alarm, pause, correction, expiry during clear
+PASS  1..20 min regulation, 1..5 min overtime, editor cancel, repeat overtime
+PASS  clear confirmation by a new K1 only, cancellation, timeout and undo reset
+PASS  1000000 deterministic mixed key/timing events, invariant checks
+[3/8] simulation HEX
+HEX decoded and checksum OK. 9836 B, SP=0x20002800, reset=0x08000115, hash=80f6b7c6d984
+I2C warmup+retry: ['7800ae', '7800ae', '7800ae', '7800d5', '780080'] UART: ' A 000 F00 : B 000 F00 | K1:START   K9:MENU | T=OK ACK=3C BUS=11 FRAME_SENT\r\nDOWN=--------- LAST=- IDRA=7FFF IDRB=03DD\r\n'
+I2C ACK 0x3C decoded bytes: [('0x3c', 1024, 0), ('0x3d', 0, None)]
+PASS ACK 0x3C, traced 0x3C, READY 1024/1024 exact and K4 update, 0xAF after 0 data bytes, 242 transfers, K4 frame sha256=3cf0254c9197
+PASS ACK 0x3C: W all on, I restores K4 frame, points retained
+I2C warmup+retry: ['7800ae', '7800ae', '7a00ae', '7a00ae', '7a00ae'] UART: ' A 000 F00 : B 000 F00 | K1:START   K9:MENU | T=OK ACK=3D BUS=11 FRAME_SENT\r\nDOWN=--------- LAST=- IDRA=7FFF IDRB=03DD\r\n'
+I2C ACK 0x3D decoded bytes: [('0x3c', 0, None), ('0x3d', 1024, 0)]
+PASS ACK 0x3D, traced 0x3D, READY 1024/1024 exact and K4 update, 0xAF after 0 data bytes, 242 transfers, K4 frame sha256=3cf0254c9197
+PASS ACK 0x3D: W all on, I restores K4 frame, points retained
+I2C warmup+retry: ['7800ae', '7800ae', '7800ae', '7800d5', '780080'] UART: ' A 000 F00 : B 000 F00 | K1:START   K9:MENU | T=OK ACK=3C BUS=11 FRAME_SENT\r\nDOWN=--------- LAST=- IDRA=7FFF IDRB=03DD\r\n'
+I2C ACK 0x3C after dropped warmup decoded bytes: [('0x3c', 1024, 0), ('0x3d', 0, None)]
+PASS ACK 0x3C after dropped warmup, traced 0x3C, READY 1024/1024 exact and K4 update, 0xAF after 0 data bytes, 242 transfers, K4 frame sha256=3cf0254c9197
+PASS ACK 0x3C after dropped warmup: W all on, I restores K4 frame, points retained
+I2C warmup+retry: ['7800ae', '7800ae', '7a00ae', '7a00ae', '7800ae'] UART: ' F00 : B 000 F00 | K1:START   K9:MENU | T=OK NO_ACK TX=3C BUS=11 FRAME_SENT\r\nDOWN=--------- LAST=- IDRA=7FFF IDRB=03DD\r\n'
+I2C no ACK, bus trace only decoded bytes: [('0x3c', 1024, 0), ('0x3d', 0, None)]
+PASS no ACK, bus trace only, traced 0x3C, READY 1024/1024 exact and K4 update, 0xAF after 0 data bytes, 242 transfers, K4 frame sha256=3cf0254c9197
+PASS no ACK, bus trace only: W all on, I restores K4 frame, points retained
+clock banner: '\r\nSCORE16 R4  HSI8-SIM  9600 8N1\r\n1 RUN/'
+PASS emulated active-high keys: debounce, long hold, six keys, swap, undo, fouls, cancel/timeout/clear
+PASS 1-minute run, pause for 75s, correction, 16-bit timer wraps, timed alarm: [(0, 0), (151557, 'HIGH'), (151977, 0), (152307, 'HIGH'), (152727, 0), (153057, 'HIGH'), (153477, 0), (153807, 'HIGH'), (154227, 0)]
+PASS 2-minute OT, retain scores, mute, new match
+PASS USART1 9600 bps key commands and TX: '=U6 IDRA=7FFF IDRB=03DD\r\nREADY 01:00 | A 006 F00 : B 006 F00 | B +3   K8:UNDO | T=OK ACK=3C BUS=11 FRAME_SENT\r\nDOWN=--------- LAST=U7 IDRA=7FFF IDRB=03DD\r\nREADY 01:00 | B 006 F00 : A 006 F00 | LEFT B    RIGHT A | T=OK ACK=3C BUS=11 FRAME_SENT\r\nDOWN=--------- LAST=U2 IDRA=7FFF IDRB=03DD\r\nREADY 01:00 | B 003 F00 : A 006 F00 | UNDO'
+PASS 20 GPIO scoring + screen swap + undo cycles
+PASS default 600000 simulated milliseconds, final 1 ms and exact expiry, score retained
+PASS frozen TIM2 + no ACK: 1024/1024 exact, T=WAIT, then T=OK after TIM2 resumes and one redraw after 2 s
+[4/8] board HEX
+HEX decoded and checksum OK. 7744 B, SP=0x20002800, reset=0x08000115, hash=b3c18fd5f9d2
+I2C ACK 0x3C decoded bytes: [('0x3c', 1024, 1024), ('0x3d', 0, None)]
+PASS ACK 0x3C, traced 0x3C, READY 1024/1024 exact and K4 update, 0xAF after 1024 data bytes, 112 transfers, K4 frame sha256=3cf0254c9197
+I2C ACK 0x3D decoded bytes: [('0x3c', 0, None), ('0x3d', 1024, 1024)]
+PASS ACK 0x3D, traced 0x3D, READY 1024/1024 exact and K4 update, 0xAF after 1024 data bytes, 112 transfers, K4 frame sha256=3cf0254c9197
+clock banner: '\r\nSCORE16  HSE8  9600 8N1\r\n1 RUN/PAUSE/O'
+PASS emulated active-low keys: debounce, long hold, six keys, swap, undo, fouls, cancel/timeout/clear
+PASS 1-minute run, pause for 75s, correction, 16-bit timer wraps, timed alarm: [(0, 0), (151466, 'HIGH'), (151886, 0), (152216, 'HIGH'), (152636, 0), (152966, 2000), (153386, 0), (153716, 2000), (154136, 0)]
+PASS 2-minute OT, retain scores, mute, new match
+PASS USART1 9600 bps key commands and TX: '001 F00 | B +1   K8:UNDO | --\r\nREADY 01:00 | A 006 F00 : B 003 F00 | B +2   K8:UNDO | --\r\nREADY 01:00 | A 006 F00 : B 006 F00 | B +3   K8:UNDO | --\r\nREADY 01:00 | A 006 F00 : B 006 F00 | 2SW 3MIN 4OT 5/6F 7X | --\r\nREADY 01:00 | B 006 F00 : A 006 F00 | LEFT B    RIGHT A | --\r\nREADY 01:00 | B 003 F00 : A 006 F00 | UNDO B -3 | --\r\n'
+clock banner: '\r\nSCORE16  HSI8-FALLBACK  9600 8N1\r\n1 RU'
+PASS emulated active-low keys: debounce, long hold, six keys, swap, undo, fouls, cancel/timeout/clear
+PASS 1-minute run, pause for 75s, correction, 16-bit timer wraps, timed alarm: [(0, 0), (151466, 'HIGH'), (151886, 0), (152216, 'HIGH'), (152636, 0), (152966, 2000), (153386, 0), (153716, 2000), (154136, 0)]
+PASS 2-minute OT, retain scores, mute, new match
+PASS USART1 9600 bps key commands and TX: '001 F00 | B +1   K8:UNDO | --\r\nREADY 01:00 | A 006 F00 : B 003 F00 | B +2   K8:UNDO | --\r\nREADY 01:00 | A 006 F00 : B 006 F00 | B +3   K8:UNDO | --\r\nREADY 01:00 | A 006 F00 : B 006 F00 | 2SW 3MIN 4OT 5/6F 7X | --\r\nREADY 01:00 | B 006 F00 : A 006 F00 | LEFT B    RIGHT A | --\r\nREADY 01:00 | B 003 F00 : A 006 F00 | UNDO B -3 | --\r\n'
+PASS 20 GPIO scoring + screen swap + undo cycles
+PASS default 600000 simulated milliseconds, final 1 ms and exact expiry, score retained
+[5/8] LCD diagnostic
+PASS LCDTest.pdsprj changes only the program file in the verified circuit
+HEX decoded and checksum OK. 1172 B, SP=0x20002800, reset=0x08000115, hash=08a7f2f24b33
+PASS PC13 low then high, 3C / 0x78 only, all-on then exact 8x8 checkerboard (2048 bytes total)
+[6/8] simulation edge cases
+HEX decoded and checksum OK. 9836 B, SP=0x20002800, reset=0x08000115, hash=80f6b7c6d984
+Initial: 10:00 A000 F00 B000 F00
+PASS 4 ms K2 before start: 10:00 A001 F00 B000 F00
+PASS K2 bounce suppressed, next deliberate tap accepted
+PASS K1 start / pause / resume, actual clock pixels: 09:58 A003 F00 B000 F00
+PASS K1..K9 held 725 ms, one action each, foul counters: 10:00 A006 F01 B003 F01
+PASS serial 234959681, scoring, foul, undo, start: 09:59 A006 F01 B000 F00
+PASS frozen TIM2, K2 + serial 3: 10:00 A003 F00 B000 F00
+PASS K1 high since reset, K2 still scores, serial 1 starts: 09:59 A002 F00 B000 F00
+PASS K2 high since reset, K3 still scores, K1 starts: 09:59 A004 F00 B000 F00
+PASS K3 high since reset, K2 still scores, K1 starts: 09:59 A002 F00 B000 F00
+PASS K4 high since reset, K2 still scores, K1 starts: 09:59 A002 F00 B000 F00
+PASS K5 high since reset, K2 still scores, K1 starts: 09:59 A002 F00 B000 F00
+PASS K6 high since reset, K2 still scores, K1 starts: 09:59 A002 F00 B000 F00
+PASS K7 high since reset, K2 still scores, K1 starts: 09:59 A002 F00 B000 F00
+PASS K8 high since reset, K2 still scores, K1 starts: 09:59 A002 F00 B000 F00
+PASS K9 high since reset, K2 still scores, K1 starts: 09:59 A002 F00 B000 F00
+[7/8] key diagnostic
+HEX decoded and checksum OK. 3364 B, SP=0x20002800, reset=0x08000115, hash=f97fce45c8dd
+PASS identical circuit with KeyTest.hex path in DSN + CDB
+PASS K1 highlighted, D1 low when down, LCD retains LAST K1 after release
+PASS K2 highlighted, D1 low when down, LCD retains LAST K2 after release
+PASS K3 highlighted, D1 low when down, LCD retains LAST K3 after release
+PASS K4 highlighted, D1 low when down, LCD retains LAST K4 after release
+PASS K5 highlighted, D1 low when down, LCD retains LAST K5 after release
+PASS K6 highlighted, D1 low when down, LCD retains LAST K6 after release
+PASS K7 highlighted, D1 low when down, LCD retains LAST K7 after release
+PASS K8 highlighted, D1 low when down, LCD retains LAST K8 after release
+PASS K9 highlighted, D1 low when down, LCD retains LAST K9 after release
+[8/8] pin trace
+HEX decoded and checksum OK. 9836 B, SP=0x20002800, reset=0x08000115, hash=80f6b7c6d984
+K1..9 idle at 0, no OLED ACK: 10:00 A000 F00 B000 F00 DOWN=--------- LAST=- IDRA=7FFF IDRB=03DD
+K2 high, PB10 only: 10:00 A001 F00 B000 F00 DOWN=-2------- LAST=K2 IDRA=7FFF IDRB=07DD
+K2 released: 10:00 A001 F00 B000 F00 DOWN=--------- LAST=K2 IDRA=7FFF IDRB=03DD
+UART 2: 10:00 A002 F00 B000 F00 DOWN=--------- LAST=U2 IDRA=7FFF IDRB=03DD
+K8 undo, K1 start: 09:59 A001 F00 B000 F00 DOWN=--------- LAST=K1 IDRA=7FFF IDRB=03DD
+PASS high-active direct GPIO pulses, UART and refresh even without ACK
+PASS 8/8 host checks. No physical hardware or Proteus runtime used.

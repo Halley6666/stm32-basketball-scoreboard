@@ -1,0 +1,15 @@
+# Preserve original embedded project files including their line endings.
+* -text
+*.md text eol=lf
+/check.py text eol=lf
+/requirements-test.txt text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.uvprojx -text
+*.hex -text
+*.pdsprj binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.pdf binary
+*.pbm binary
