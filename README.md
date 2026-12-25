@@ -2,7 +2,7 @@
 
 用九个按键完成一场校园篮球赛的计时、计分和犯规记录。比赛暂停时可以纠错，换边后仍用原来的按键给同一支队伍加分。终场自动停表并间歇鸣响，进入加时后保留比分和犯规。
 
-**STM32F103C8T6** · 0.96 英寸 I²C OLED · C · Keil MDK 5 · Proteus 9.1
+**STM32F103C8T6** · 0.96 英寸 I²C OLED · C · Keil MDK 5 · Proteus 9.1 · MIT
 
 | 实板换边演示 | Proteus 仿真运行 |
 | :---: | :---: |
@@ -60,3 +60,7 @@
 课程实板测试中，10 分钟倒计时的秒表读数为 **600.36 秒**，绝对误差 **0.36 秒**。20 轮计分后撤销均恢复原比分。主机端另有 [8 组自动检查输出](docs/host-results.txt)，覆盖项目结构、比赛规则与预编译固件的指令模拟。
 
 [接线大图](docs/media/wiring.png) · [实物原图](docs/media/board-photo.png) · [四种 OLED 画面](docs/media/oled-states.png) · [第三方来源与许可声明](Score16_R4/Notices.txt)
+
+## 许可证
+
+本项目以 [MIT 许可证](LICENSE) 发布。`Score16_R4/` 中涉及的第三方来源与许可声明见 [Notices.txt](Score16_R4/Notices.txt)。
